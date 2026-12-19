@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ro en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="author" content="Ghițulescu Andrei">
+    <meta name="keywords" content="companie,IT,pagină responsive">
+    <meta name="description" content="Pagina unui companii IT.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&display=swap"
+        rel="stylesheet">
+    <title>Blyntix</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <style>
+        html {
+            scroll-behavior: smooth;
+            overflow-x: clip;
+        }
+
+        body {
+            overflow-x: clip;
+            font-family: "Arimo", "Roboto Flex", sans-serif;
+        }
+
+        .main-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            background-color: cadetblue;
+        }
+
+        .main-navbar .navbar-brand {
+            font-size: clamp(1.35rem, 4vw, 1.875rem);
+            line-height: 1.2;
+            margin-bottom: 0;
+        }
+
+        .main-navbar .navbar-brand a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0;
+        }
+
+        .main-navbar .navbar-brand img {
+            height: 44px;
+            width: 44px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .main-navbar .nav-link {
+            color: rgb(101, 0, 21);
+            font-weight: 500;
+        }
+
+        .main-navbar .nav-link:hover {
+            text-decoration: underline;
+        }
+
+        .carousel-item {
+            background-color: #111;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: auto;
+            max-height: clamp(240px, 55vw, 540px);
+            object-fit: contain;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .equal-row {
+                display: flex;
+                align-items: stretch;
+            }
+
+            .equal-col {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .equal-text-box {
+                flex: 1 1 auto;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                font-size: clamp(0.95rem, 1.05vw, 1.15rem);
+                line-height: 1.65;
+            }
+
+            .equal-img-box {
+                flex: 1 1 auto;
+                height: 100%;
+                min-height: 320px;
+            }
+
+            .equal-img-box img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .equal-img-box img {
+                width: 100%;
+                height: auto;
+                max-height: 360px;
+                object-fit: cover;
+            }
+        }
+
+        .service-card {
+            position: relative;
+            overflow: hidden;
+            min-height: 260px;
+        }
+
+        .service-card .card-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .service-card .card-img-overlay {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.82) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .footer {
+            background-color: royalblue;
+        }
+
+        .footer .logo {
+            color: #fff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .footer .logo img {
+            height: 40px;
+            width: 40px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body id="top">
+    <header class="navbar navbar-expand-md main-navbar sticky-top">
+        <nav class="container-xxl d-flex flex-wrap align-items-center justify-content-between">
+            <h1 class="navbar-brand m-0">
+                <a class="nav-link" href="#top">
+                    <img src="man-laptop-edit.png" alt="Logo Blyntix">
+                    <span>Blyntix</span>
+                </a>
+            </h1>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNavAltMarkup">
+                <div class="navbar-nav gap-md-3 pt-2 pt-md-0">
+                    <a class="nav-link" href="#acasa">Acasă</a>
+                    <a class="nav-link" href="#despre-noi">Despre noi</a>
+                    <a class="nav-link" href="#servicii">Servicii</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section aria-label="Galerie principală">
+        <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3"
+                    aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4"
+                    aria-label="Slide 5"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="startup-edit.jpg" class="d-block img-fluid" alt="Startup">
+                </div>
+                <div class="carousel-item">
+                    <img src="work1.jpg" class="d-block img-fluid" alt="Work1">
+                </div>
+                <div class="carousel-item">
+                    <img src="developer-3461405_1280.png" class="d-block img-fluid" alt="developer-software1">
+                </div>
+                <div class="carousel-item">
+                    <img src="software-developer-3182374_1280-edit.jpg" class="d-block img-fluid" alt="developer-software2">
+                </div>
+                <div class="carousel-item">
+                    <img src="team-work1.jpg" class="d-block img-fluid" alt="teamwork2">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+    <section class="container my-5" id="acasa">
+        <div class="row g-4 equal-row">
+            <div class="col-12">
+                <h2 class="mb-0">Acasă</h2>
+            </div>
+
+            <div class="col-12 col-md-6 equal-col">
+                <div class="card p-3 p-md-4 shadow-sm border-0 equal-text-box">
+                    <p class="mb-0 text-break">
+                        La Blyntix, transformăm ideile complexe în produse digitale scalabile, sigure și ușor de utilizat.
+                        Suntem partenerul tău tehnic pentru dezvoltare software la comandă, soluții cloud și
+                        automatizare. Multe afaceri pornesc de la o viziune clară, un proces intern lent sau o oportunitate
+                        de piață, dar se lovesc de bariere tehnice: sisteme vechi greu de integrat, aplicații care
+                        încetinesc odată cu creșterea numărului de utilizatori, riscuri de securitate sau sarcini manuale
+                        care consumă timp prețios. Rolul nostru este să luăm aceste provocări și să le transformăm în
+                        soluții concrete, coerente și gata de producție. Punem accent pe scalabilitate încă din faza de
+                        arhitectură. Construim produse digitale care nu doar funcționează bine astăzi, ci rezistă la volume
+                        mai mari de date, trafic crescut și funcționalități noi, fără să fie nevoie să refaci totul de la
+                        zero peste un an sau doi. Securitatea nu este o etapă adăugată la final, ci o parte firească din
+                        modul în care proiectăm și livrăm. De la protecția datelor și controlul accesului până la bune
+                        practici de infrastructură și testare, urmărim ca fiecare soluție să fie fiabilă și demnă de
+                        încrederea clienților tăi. La fel de importantă este experiența de utilizare. O tehnologie puternică
+                        își atinge potențialul doar atunci când oamenii – fie că vorbim despre clienți finali sau despre
+                        echipele tale interne – o înțeleg rapid și o folosesc fără fricțiuni. De aceea, îmbinăm rigoarea
+                        tehnică cu claritatea, interfețele intuitive și fluxurile bine gândite. Ca partener tehnic, nu
+                        lucrăm izolat și nu livrăm soluții standardizate la întâmplare. Ne implicăm în înțelegerea modului
+                        în care funcționează afacerea ta, alegem tehnologiile potrivite contextului tău și construim
+                        sisteme la comandă, infrastructură cloud stabilă și automatizări care elimină blocajele
+                        operaționale. Fie că îți dorești să lansezi un produs nou, să modernizezi o platformă existentă sau
+                        să reduci munca repetitivă din procesele zilnice, îți oferim rigoare, claritate și direcție tehnică
+                        pe termen lung.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 d-flex align-items-center justify-content-center">
+    <img class="rounded img-fluid w-100 h-auto" src="code-820275_1920.jpg" srcset="code-820275_1920-edit.jpg 1280w, code-820275_1920.jpg 1920w" sizes="(min-width: 768px) 50vw, 100vw" alt="Cod pe ecran de laptop">
+</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container my-5" id="despre-noi">
+        <h2 class="mb-3">Despre Blyntix</h2>
+
+        <div class="accordion accordion-flush" id="accordionFlushExample">
+            <div class="accordion-item border rounded mb-3">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseOne" aria-expanded="false"
+                        aria-controls="flush-collapseOne">
+                        <strong>O scurtă istorie</strong>
+                    </button>
+                </h3>
+                <div id="flush-collapseOne" class="accordion-collapse collapse"
+                    data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body">
+                        <div class="row g-4 equal-row">
+                            <div class="col-12 col-lg-7 equal-col">
+                                <div class="equal-text-box">
+                                    <p>Blyntix a luat naștere în 2016, la Cluj-Napoca, din inițiativa a trei ingineri software
+                                        frustrați de complexitatea inutilă a sistemelor enterprise pe care le administrau
+                                        pentru clienți internaționali. Numele companiei — inspirat din ideea de blink-speed
+                                        analytics — reflecta ambiția lor inițială: procesarea și vizualizarea datelor critice
+                                        în timp real, fără latențe.</p>
+                                    <p>În primii doi ani, echipa a funcționat dintr-un spațiu de coworking, livrând soluții
+                                        personalizate de automatizare și integrare cloud pentru startup-uri europene din fintech
+                                        și logistică. Punctul de cotitură a venit în 2019, odată cu lansarea primului lor
+                                        produs propriu, Blyntix Core, o platformă modulară de monitorizare a infrastructurii
+                                        și detecție timpurie a anomaliilor bazată pe algoritmi predictivi.</p>
+                                    <p>Succesul produsului a atras o rundă de investiții seed în 2021, permițând extinderea
+                                        echipei la peste 60 de specialiști și deschiderea unui birou operațional în București.
+                                        În perioada 2022–2024, Blyntix și-a consolidat poziția pe piața regională prin
+                                        integrarea capabilităților de inteligență artificială generativă în fluxurile de
+                                        securitate cibernetică și DevOps, ajutând companiile medii să își reducă timpii de
+                                        răspuns la incidente cu peste 70%.</p>
+                                    <p class="mb-0">Astăzi, Blyntix este un furnizor recunoscut de soluții SaaS și
+                                        consultanță în arhitectură cloud, deservind peste 150 de clienți din Europa și
+                                        America de Nord, păstrându-și filosofia de la început: tehnologie robustă, rapidă și
+                                        lipsită de artificii inutile.</p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-5 equal-col">
+                                <div class="equal-img-box">
+                                    <img class="rounded img-fluid" src="social-networking-2187996_640.jpg"
+                                        alt="Logo-urile unor platforme de social media pe o tastatură">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item border rounded mb-3">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseTwo" aria-expanded="false"
+                        aria-controls="flush-collapseTwo">
+                        <strong>Fondatori</strong>
+                    </button>
+                </h3>
+                <div id="flush-collapseTwo" class="accordion-collapse collapse"
+                    data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body">
+                        <div class="row g-4 equal-row mb-4">
+                            <div class="col-12 col-md-7 equal-col">
+                                <div class="equal-text-box">
+                                    <p class="mb-0"><strong>Andrei Mureșan — Chief Executive Officer (CEO)</strong>
+                                        Cu peste 12 ani de experiență în arhitectura sistemelor distribuite și scalarea
+                                        produselor software enterprise, Andrei a lucrat anterior ca inginer principal pentru
+                                        companii tech internaționale înainte de a cofondat Blyntix la Cluj-Napoca. În rolul
+                                        de CEO, coordonează direcția strategică a companiei, parteneriatele globale și
+                                        extinderea pe piețele din Europa și America de Nord. Este pasionat de transformarea
+                                        arhitecturilor tehnice complexe în produse SaaS clare, fiabile și orientate spre
+                                        rezultate de business.</p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-5 equal-col">
+                                <div class="equal-img-box">
+                                    <img class="rounded img-fluid" src="beard-2286440_1280-edit.jpg"
+                                        alt="Andrei Mureșan, CEO">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-4 equal-row mb-4">
+                            <div class="col-12 col-md-7 equal-col">
+                                <div class="equal-text-box">
+                                    <p class="mb-0"><strong>Elena Drăgan — Chief Technology Officer (CTO)</strong>
+                                        Specialistă în sisteme cloud-native, procesare de date în timp real și inteligență
+                                        artificială aplicată, Elena a coordonat proiecte de infrastructură la scară mare
+                                        înainte de a pune bazele Blyntix. Ca CTO, a proiectat nucleul platformei Blyntix
+                                        Core și conduce strategia de cercetare și dezvoltare, punând accent pe latență
+                                        redusă, reziliență și automatizare predictivă. Susține constant inginerii din echipă
+                                        să abordeze problemele dificile prin soluții simple și sustenabile.</p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-5 equal-col">
+                                <div class="equal-img-box">
+                                    <img class="rounded img-fluid" src="business-woman-edit.jpg"
+                                        alt="Elena Drăgan, CTO">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-4 equal-row">
+                            <div class="col-12 col-md-7 equal-col">
+                                <div class="equal-text-box">
+                                    <p class="mb-0"><strong>Radu Ionescu — Chief Operating Officer (COO)</strong>
+                                        Cu un parcurs solid în management operațional, livrare de soluții cloud și
+                                        coordonarea echipelor multidisciplinare, Radu asigură execuția zilnică și alinierea
+                                        dintre operațiunile Blyntix din Cluj-Napoca și București. Ca COO, supraveghează
+                                        livrarea proiectelor pentru clienți, eficiența proceselor interne și scalarea
+                                        organizației pe măsură ce compania crește. Îmbină rigoarea operațională cu o abordare
+                                        pragmatică, menținând un ritm constant de livrare fără a compromite calitatea.</p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-5 equal-col">
+                                <div class="equal-img-box">
+                                    <img class="rounded img-fluid" src="capital4-edit.jpg"
+                                        alt="Radu Ionescu, COO la laptop">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item border rounded">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseThree" aria-expanded="false"
+                        aria-controls="flush-collapseThree">
+                        <strong>Cerințe pentru echipă și angajați</strong>
+                    </button>
+                </h3>
+                <div id="flush-collapseThree" class="accordion-collapse collapse"
+                    data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body">
+                        <ol class="list-group list-group-numbered">
+                            <li class="list-group-item">
+                                <strong>Cerințe generale</strong>
+                                <ul class="mt-2">
+                                    <li>Mentalitate orientată spre simplitate și eficiență: Capacitatea de a propune
+                                        soluții clare și robuste, evitând supra-inginerirea (over-engineering) și
+                                        complexitatea inutilă.</li>
+                                    <li>Autonomie și asumare (Ownership): Responsabilitate completă asupra livrabilelor —
+                                        de la arhitectură și implementare până la monitorizarea în producție și
+                                        optimizare.</li>
+                                    <li>Colaborare asincronă și comunicare clară: Abilitatea de a documenta deciziile
+                                        tehnice și de produs concis, facilitând lucrul eficient între echipele hibride
+                                        din Cluj-Napoca, București și remote.</li>
+                                    <li>Adaptabilitate și învățare continuă: Deschidere către tehnologii emergente (în
+                                        special cloud-native și AI generativ) și disponibilitate de a itera rapid pe baza
+                                        datelor reale.</li>
+                                    <li>Orientare către impactul la client: Înțelegerea modului în care fiecare linie de
+                                        cod sau funcționalitate reduce latența, crește securitatea sau simplifică
+                                        operațiunile clienților.</li>
+                                </ul>
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Cerințe tehnice de bază</strong>
+                                <ul class="mt-2">
+                                    <li>Baze solide de inginerie software: Cunoașterea principiilor de arhitectură
+                                        scalabilă, sisteme distribuite, algoritmică și optimizarea performanței.</li>
+                                    <li>Experiență în medii Cloud și DevOps: Familiaritate cu infrastructuri moderne
+                                        (containerizare, orchestrare, CI/CD, observabilitate și automatizare).</li>
+                                    <li>Securitate din faza de design (Security by Design): Aplicarea bunelor practici
+                                        de protecție a datelor, gestionare a accesului și scriere a unui cod rezilient
+                                        la vulnerabilități.</li>
+                                    <li>Cultura testării și a calității: Scrierea de teste automate relevante și
+                                        participarea activă la code review-uri constructive.</li>
+                                </ul>
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Cerințe specifice pe direcții cheie</strong>
+                                <div class="table-responsive mt-2">
+                                    <table class="table table-bordered align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Nr cerinței</th>
+                                                <th scope="col">Departament/Rol</th>
+                                                <th scope="col">Cerințe esențiale</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <th scope="row">1</th>
+                                                <td>Platform & amp; Cloud Infrastructure</td>
+                                                <td>Experiență cu sisteme cu latență scăzută și disponibilitate ridicată;
+                                                    stăpânirea limbajelor performante (ex. Go, Rust) și a ecosistemului
+                                                    Kubernetes.</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">2</th>
+                                                <td>AI & amp; Security Analytics</td>
+                                                <td>Cunoștințe solide de Machine Learning, procesare de fluxuri de date
+                                                    (streaming data), detecția anomaliilor și integrarea sigură a
+                                                    modelelor AI în fluxuri operaționale.</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">3</th>
+                                                <td>Product & amp; Frontend</td>
+                                                <td>Experiență în arhitecturi moderne web (React, TypeScript), optimizarea
+                                                    randării pentru volume mari de date în timp real și atenție la
+                                                    UX/UI.</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">4</th>
+                                                <td>Product Management & amp; Solutions</td>
+                                                <td>Capacitatea de a traduce cerințe complexe de business în specificații
+                                                    tehnice clare; experiență în interacțiunea directă cu clienți
+                                                    enterprise și medii SaaS B2B.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container my-5" id="servicii">
+        <h2 class="mb-4">Servicii</h2>
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            <div class="col">
+                <div class="card text-bg-dark service-card">
+                    <img src="email-3543958_1280.jpg" class="card-img img-fluid" alt="Integrări, Date și AI">
+                    <div class="card-img-overlay">
+                        <h3 class="h5 card-title">Integrări, Date & amp; AI:</h3>
+                        <p class="card-text">API-uri, fluxuri de date, BI și automatizări AI.</p>
+                        <p class="card-text mb-0"><small>Last updated 3 mins ago</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card text-bg-dark service-card">
+                    <img src="code.jpg" class="card-img img-fluid" alt="Software la comandă">
+                    <div class="card-img-overlay">
+                        <h3 class="h5 card-title">Software la comandă:</h3>
+                        <p class="card-text">Aplicații web/mobile, sisteme interne și modernizare legacy.</p>
+                        <p class="card-text mb-0"><small>Last updated 3 mins ago</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card text-bg-dark service-card">
+                    <img src="team-work.jpg" class="card-img img-fluid" alt="Cloud și DevOps">
+                    <div class="card-img-overlay">
+                        <h3 class="h5 card-title">Cloud & amp; DevOps:</h3>
+                        <p class="card-text">Arhitectură cloud, CI/CD, containere și monitorizare.</p>
+                        <p class="card-text mb-0"><small>Last updated 3 mins ago</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card text-bg-dark service-card">
+                    <img src="computer-3368242_1280.jpg" class="card-img img-fluid" alt="Securitate și QA">
+                    <div class="card-img-overlay">
+                        <h3 class="h5 card-title">Securitate & amp; QA:</h3>
+                        <p class="card-text">Audit de securitate, testare automată și mentenanță.</p>
+                        <p class="card-text mb-0"><small>Last updated 3 mins ago</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer mt-5 py-4">
+        <div class="container">
+            <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+                <a href="#top" class="logo">
+                    <img src="man-laptop-edit 2.png" class="img-fluid" alt="Logo Blyntix">
+                    <span>Blyntix</span>
+                </a>
+                <ul class="nav justify-content-center justify-content-sm-end list-unstyled d-flex gap-3 m-0">
+                    <li>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <img src="Facebook.png" class="img-fluid social-icon" alt="Facebook">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.reddit.com/" target="_blank" rel="noopener noreferrer" aria-label="Reddit">
+                            <img src="reddit.jpg" class="img-fluid social-icon" alt="Reddit">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <img src="Instagram.jpg" class="img-fluid social-icon" alt="Instagram">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="text-center mt-3">
+                <div class="text-white-50 small">© 2016 Blyntix, Inc</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
